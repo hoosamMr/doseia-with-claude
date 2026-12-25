@@ -13,7 +13,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.meray.doseia"
+        applicationId = "com.meray.doseia.lab"
         minSdk = 31
         targetSdk = 37
         versionCode = 1

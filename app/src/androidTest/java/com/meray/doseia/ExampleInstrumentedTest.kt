@@ -21,7 +21,7 @@ class ExampleInstrumentedTest {
         val appContext =
             InstrumentationRegistry.getInstrumentation().targetContext
         assertEquals(
-            "com.meray.doseia",
+            "com.meray.doseia.lab",
             appContext.packageName
         )
     }

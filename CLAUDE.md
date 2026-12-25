@@ -1,4 +1,4 @@
-# Doseia
+# Doseia Lab
 
 Native Android app, Kotlin and Jetpack Compose. The models are customers, jobs,
 operations, machines and tools. The owner has not yet confirmed the target users,
@@ -29,6 +29,8 @@ online sync, or what the Management tab does: ask, do not assume.
 | `:app` | Compose UI, ViewModels, Navigation 3, Hilt modules | both |
 
 ## Conventions
+- The app is named "Doseia Lab" with app ID `com.meray.doseia.lab`, so it installs next to the
+  original Doseia (`com.meray.doseia`). Never change the ID back. The code packages keep the old name.
 - Package roots: `com.meray.doseia` (app), `com.meray.core.data`, `com.meray.core.model`.
 - One package per feature: `presentation/<feature>/` with `<Feature>Screen.kt` and `<Feature>ViewModel.kt`.
 - Data flow: DAO -> repository -> ViewModel -> screen. Screens never use a DAO or repository.
@@ -50,8 +52,7 @@ Run from the project root. The path contains spaces, so quote it.
 ```
 
 ### Emulator
-The app ID `com.meray.doseia` is shared with the original project, so installing or testing
-here can replace the owner's app and its data. Always use a read-only emulator:
+Always use a read-only emulator, so tests never change the owner's installed apps or data:
 ```bash
 ~/Library/Android/sdk/emulator/emulator -avd Pixel_7 -read-only -no-snapshot-save -no-window -no-audio -port 5580
 ANDROID_SERIAL=emulator-5580 ./gradlew connectedDebugAndroidTest

@@ -22,7 +22,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Doseia"
+rootProject.name = "DoseiaLab"
 include(":app")
 include(":core:model")
 include(":core:data")
