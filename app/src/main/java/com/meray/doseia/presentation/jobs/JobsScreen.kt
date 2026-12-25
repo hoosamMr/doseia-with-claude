@@ -32,26 +32,26 @@ internal fun JobsScreen(
 
     val jobs by jobsFlow.collectAsStateWithLifecycle(initialValue = emptyList())
 
-        Column(
-            modifier = modifier.fillMaxSize()
-        ) {
-           if (customerId != null){
-               TextButton(
-                   onClick = onBack,
-                   modifier = modifier.padding(horizontal = 8.dp)
-               ) {
-                   Text("Back")
-               }
+    Column(
+        modifier = modifier.fillMaxSize()
+    ) {
+       if (customerId != null){
+           TextButton(
+               onClick = onBack,
+               modifier = modifier.padding(horizontal = 8.dp)
+           ) {
+               Text("Back")
            }
-            LazyColumn(contentPadding = PaddingValues(16.dp)) {
-                items(jobs, key = { it.id }) { job ->
-                    Text(
-                        text = "${job.title} - ${job.customer.name}",
-                        modifier = modifier.padding(8.dp)
-                    )
-                }
+       }
+        LazyColumn(contentPadding = PaddingValues(16.dp)) {
+            items(jobs, key = { it.id }) { job ->
+                Text(
+                    text = "${job.title} - ${job.customer.name}",
+                    modifier = modifier.padding(8.dp)
+                )
             }
         }
+    }
 
 
     }
